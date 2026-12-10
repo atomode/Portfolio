@@ -1,0 +1,68 @@
+# Local stack: Postgres + Redis + MinIO + FastAPI + Next.js.
+#   cp .env.example .env && python backend/scripts/generate_keys.py >> .env
+#   docker compose up --build        -> UI http://localhost:3000, API docs http://localhost:8000/docs
+name: tpa-platform
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tpa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tpa}
+      POSTGRES_DB: tpa
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tpa -d tpa"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  minio:
+    # MinIO stopped publishing official images in late 2025; pgsty/minio is a maintained build
+    # of the same AGPL server. Any S3-compatible store works: set TPA_S3_* accordingly.
+    image: pgsty/minio:latest
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/minio/health/live || exit 1"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: ./backend
+    env_file: .env
+    environment:
+      TPA_DATABASE_URL: postgresql+psycopg://tpa:${POSTGRES_PASSWORD:-tpa}@postgres:5432/tpa
+      TPA_REDIS_URL: redis://redis:6379/0
+      TPA_S3_ENDPOINT: minio:9000
+      TPA_S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      TPA_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin}
+      TPA_SEED_DEMO_DATA: ${TPA_SEED_DEMO_DATA:-true}
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio: { condition: service_healthy }
+
+  web:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8000
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  miniodata:

@@ -1,0 +1,43 @@
+{
+  "rows": 7043,
+  "churn_rate": 0.2654,
+  "blank_total_charges_fixed": 11,
+  "by_contract": {
+    "Month-to-month": 0.427,
+    "One year": 0.113,
+    "Two year": 0.028
+  },
+  "by_tenure_band": {
+    "0-6m": 0.529,
+    "7-12m": 0.359,
+    "13-24m": 0.287,
+    "25-48m": 0.204,
+    "49m+": 0.095
+  },
+  "by_payment": {
+    "Electronic check": 0.453,
+    "Mailed check": 0.191,
+    "Bank transfer (automatic)": 0.167,
+    "Credit card (automatic)": 0.152
+  },
+  "by_internet": {
+    "Fiber optic": 0.419,
+    "DSL": 0.19,
+    "No": 0.074
+  },
+  "by_n_protective_services": {
+    "0": 0.298,
+    "1": 0.389,
+    "2": 0.238,
+    "3": 0.124,
+    "4": 0.053
+  },
+  "fiber_no_support": {
+    "1": 0.494,
+    "0": 0.16
+  },
+  "new_and_month_to_month": {
+    "1": 0.514,
+    "0": 0.167
+  }
+}

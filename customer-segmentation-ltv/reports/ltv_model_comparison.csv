@@ -1,0 +1,7 @@
+feature_set,model,cv_r2_mean,cv_r2_std,cv_mae_mean,test_r2,test_mae,test_top20_value_share,test_top20_oracle_share
+profile,mean_baseline,-0.0071,0.0074,512.1922,-0.0009,532.2612,0.2080,0.5286
+profile,linear_regression,0.7130,0.0582,231.8648,0.6964,242.1242,0.4920,0.5286
+profile,random_forest,0.8015,0.0306,176.0015,0.8289,165.4582,0.4941,0.5286
+behavioural,mean_baseline,-0.0071,0.0074,512.1922,-0.0009,532.2612,0.2080,0.5286
+behavioural,linear_regression,0.8065,0.0175,177.9956,0.8256,177.4065,0.4940,0.5286
+behavioural,random_forest,0.8833,0.0125,111.1836,0.8990,101.7981,0.5026,0.5286

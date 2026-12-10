@@ -1,6 +1,6 @@
 # ReportIQ: self-service reporting for TPA claims data
 
-**[Live demo](https://atomode.github.io/portfolio/reportiq/)** · React 19 · TypeScript · Recharts · dnd-kit · Claude API
+**[Live demo](https://atomode.github.io/Portfolio/reportiq/)** · React 19 · TypeScript · Recharts · dnd-kit · Claude API
 
 ReportIQ is a reporting prototype for a third-party administrator (TPA) of self-funded employer health plans. Account managers and claims teams can answer their own questions without filing a ticket with the data team: they read the dashboards, build a report by dragging fields, ask Claude to explain what the numbers mean, and schedule the report to arrive by email every week.
 

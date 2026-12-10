@@ -1,6 +1,6 @@
 # Portfolio
 
-Projects built around one domain: **health-benefits administration (TPA)**, from file ingestion and APIs through reporting and machine learning. Every dataset is synthetic; no real member data is used anywhere.
+Data and software projects, most of them centered on **health-benefits administration (TPA)**: file ingestion, APIs, reporting and machine learning. Datasets are synthetic or public; no real member or patient data is used anywhere.
 
 | Project | What it shows | Stack | Links |
 |---|---|---|---|

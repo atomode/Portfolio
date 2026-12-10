@@ -1,0 +1,10 @@
+{
+  "reports": [
+    { "id": "r_pmpm_employer", "name": "Paid PMPM by employer", "rows": ["employer"], "values": ["pmpm", "totalPaid", "claimCount"], "filters": [], "chart": "bar" },
+    { "id": "r_denials", "name": "Denials by reason (2026)", "rows": ["denialReason"], "values": ["claimCount"], "filters": [{ "field": "status", "values": ["Denied"] }, { "field": "quarter", "values": ["2026-Q1", "2026-Q2", "2026-Q3", "2026-Q4"] }], "chart": "bar" }
+  ],
+  "schedules": [
+    { "id": "s_weekly_pmpm", "reportId": "r_pmpm_employer", "frequency": "weekly", "hour": 8, "minute": 0, "weekday": 1, "recipients": ["account-team@example.com"], "format": "html", "includeAnalysis": true, "enabled": true, "createdAt": "2026-12-01T00:00:00.000Z" },
+    { "id": "s_monthly_denials", "reportId": "r_denials", "frequency": "monthly", "hour": 7, "minute": 30, "dayOfMonth": 1, "recipients": ["claims-ops@example.com"], "format": "csv", "includeAnalysis": false, "enabled": true, "createdAt": "2026-12-01T00:00:00.000Z" }
+  ]
+}
